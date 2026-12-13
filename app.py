@@ -6,7 +6,7 @@ import os
 from openpyxl import Workbook, load_workbook
 from college_data import college_info
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="template")
 app.secret_key = "svc-demo-secret-key-change-before-deployment"
 
 DATABASE = "svc_database.db"
