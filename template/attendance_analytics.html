@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SVC Attendance Analytics</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f5e9;
+            color: #174d32;
+            padding: 25px;
+        }
+        h1, h2 { text-align: center; }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #174d32;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>SVC Institute</h1>
+    <h2>Attendance Analytics & Bunk Calculator</h2>
+
+    <div class="card">
+        <table>
+            <tr>
+                <th>Student</th>
+                <th>ID</th>
+                <th>Classes</th>
+                <th>Present</th>
+                <th>Attendance %</th>
+                <th>Safe Bunks</th>
+                <th>Recovery Classes</th>
+            </tr>
+            {% for s in results %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.student_id }}</td>
+                <td>{{ s.total }}</td>
+                <td>{{ s.present }}</td>
+                <td>{{ s.percentage }}%</td>
+                <td>{{ s.bunk }}</td>
+                <td>{{ s.recovery }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
