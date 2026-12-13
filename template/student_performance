@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SVC Student Performance Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f5e9;
+            color: #174d32;
+            padding: 25px;
+        }
+        h1 { text-align: center; }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th { background: #174d32; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>SVC Institute</h1>
+<h2>Student Performance Dashboard</h2>
+
+{% for table in table_data %}
+<div class="card">
+    <h2>{{ table.name|replace('_', ' ')|title }}</h2>
+
+    <table>
+        <tr>
+            {% for column in table.columns %}
+            <th>{{ column|replace('_', ' ')|title }}</th>
+            {% endfor %}
+        </tr>
+
+        {% for row in table.rows %}
+        <tr>
+            {% for column in table.columns %}
+            <td>{{ row[column] }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endfor %}
+
+</body>
+</html>
