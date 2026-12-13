@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SVC Personalised Learning Path</title>
+<style>
+body{font-family:Arial;background:#f3f5e9;color:#174d32;padding:25px}
+.box{max-width:650px;margin:auto;background:white;padding:30px;border-radius:15px}
+input,select{width:100%;padding:12px;margin:10px 0;box-sizing:border-box}
+button{background:#174d32;color:white;padding:13px 25px;border:0;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>SVC Institute</h1>
+<h2>Personalised Learning Path Generator</h2>
+<p>Build a learning roadmap based on your career goal and current skills.</p>
+<form method="POST" action="/generate-learning-path">
+<label>Career goal</label>
+<select name="goal">
+<option>Software Developer</option>
+<option>Data Analyst</option>
+<option>Web Developer</option>
+<option>UI/UX Designer</option>
+<option>Cybersecurity Analyst</option>
+</select>
+<label>Current skills</label>
+<input name="skills" placeholder="e.g. Python, HTML, communication" required>
+<label>Learning level</label>
+<select name="level">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select>
+<button type="submit">Generate My Learning Path</button>
+</form>
+</div>
+</body>
+</html>
