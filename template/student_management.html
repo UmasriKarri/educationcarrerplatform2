@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SVC Institute - Student Management</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #F8F5E9;
+            color: #294936;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px #00000010;
+        }
+        h1, h2 { color: #294936; }
+        input, select, button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccd5c9;
+            border-radius: 8px;
+        }
+        button {
+            background: #294936;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th { background: #EAF1E8; }
+        .table-wrap { overflow-x: auto; }
+        a { color: #294936; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>SVC Institute</h1>
+    <h2>Smart Student Management</h2>
+    <p>Manage student records, attendance, marks and assignments.</p>
+
+    <div class="panel">
+        <h2>Register Student</h2>
+        <form action="/add-student" method="POST">
+            <input name="student_name" placeholder="Student Full Name" required>
+            <input name="student_id" placeholder="Student ID" required>
+            <input name="course" placeholder="Course" required>
+            <input name="year" placeholder="Academic Year" required>
+            <button type="submit">Register Student</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Record Attendance</h2>
+        <form action="/add-attendance" method="POST">
+            <input name="student_id" placeholder="Student ID" required>
+            <input type="date" name="attendance_date" required>
+            <select name="attendance_status" required>
+                <option value="">Select Attendance</option>
+                <option>Present</option>
+                <option>Absent</option>
+            </select>
+            <button type="submit">Save Attendance</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Record Academic Marks</h2>
+        <form action="/add-marks" method="POST">
+            <input name="student_id" placeholder="Student ID" required>
+            <input name="subject" placeholder="Subject" required>
+            <input type="number" name="marks" placeholder="Marks" min="0" required>
+            <input type="number" name="total_marks" placeholder="Maximum Marks" min="1" required>
+            <button type="submit">Save Marks</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Assignment Tracking</h2>
+        <form action="/add-assignment" method="POST">
+            <input name="student_id" placeholder="Student ID" required>
+            <input name="assignment_name" placeholder="Assignment Name" required>
+            <input type="date" name="due_date" required>
+            <select name="assignment_status" required>
+                <option value="">Select Status</option>
+                <option>Pending</option>
+                <option>Submitted</option>
+            </select>
+            <button type="submit">Save Assignment</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Student Records</h2>
+        <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Year</th>
+                </tr>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.student_id }}</td>
+                    <td>{{ student.student_name }}</td>
+                    <td>{{ student.course }}</td>
+                    <td>{{ student.year }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% if not students %}
+        <p>No students registered yet.</p>
+        {% endif %}
+    </div>
+
+    <p><a href="/admin">Back to Admin Dashboard</a></p>
+    <p><a href="/">Back to Homepage</a></p>
+
+</div>
+</body>
+</html>
