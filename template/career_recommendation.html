@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SVC Career Recommendation</title>
+<style>
+body{font-family:Arial;background:#f3f5e9;color:#174d32;padding:25px}
+.box{max-width:650px;margin:auto;background:white;padding:30px;border-radius:15px}
+input,select{width:100%;padding:12px;margin:10px 0;box-sizing:border-box}
+button{background:#174d32;color:white;padding:13px 25px;border:0;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>SVC Institute</h1>
+<h2>Career Recommendation Engine</h2>
+<p>Discover career paths based on your interests and skills.</p>
+<form method="POST" action="/recommend-career">
+<label>Your interests</label>
+<input name="interests" placeholder="e.g. coding, design, business" required>
+<label>Your skills</label>
+<input name="skills" placeholder="e.g. Python, communication, creativity" required>
+<label>Education</label>
+<select name="education">
+<option>B.Tech</option>
+<option>B.Sc</option>
+<option>B.Com</option>
+<option>Degree</option>
+<option>Intermediate</option>
+<option>Other</option>
+</select>
+<button type="submit">Get Career Recommendations</button>
+</form>
+</div>
+</body>
+</html>
