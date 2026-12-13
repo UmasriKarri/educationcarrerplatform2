@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SVC AI Voice Assistant</title>
+<style>
+body {
+    background: #F8F5E9;
+    color: #294936;
+    font-family: Arial;
+    text-align: center;
+    padding: 25px;
+}
+.container {
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px #0002;
+}
+input, select {
+    width: 90%;
+    padding: 13px;
+    margin: 10px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+}
+button {
+    padding: 13px 22px;
+    background: #294936;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#conversation {
+    background: #F1F4EA;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 10px;
+    min-height: 70px;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>SVC Institute</h1>
+    <h2>AI Voice Assistant</h2>
+    <p>You type. Our AI assistant speaks.</p>
+
+    <select id="language">
+        <option value="en-IN">English</option>
+        <option value="te-IN">Telugu</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="ta-IN">Tamil</option>
+    </select>
+
+    <div id="conversation">Welcome! Press Start to begin.</div>
+
+    <input id="userInput" type="text"
+           placeholder="Type your answer here..." disabled>
+
+    <br>
+    <button id="sendButton" onclick="sendMessage()" disabled>Send</button>
+    <button onclick="startChat()">Start Conversation</button>
+    <button onclick="stopChat()">Stop Speaking</button>
+
+    <p id="status"></p>
+    <a href="/">Back to Homepage</a>
+</div>
+
+<script>
+let stage = 0;
+let student = {};
+let stopped = false;
+
+function speak(message) {
+    return new Promise(resolve => {
+        window.speechSynthesis.cancel();
+
+        const speech = new SpeechSynthesisUtterance(message);
+        speech.lang = document.getElementById("language").value;
+        speech.rate = 0.9;
+
+        speech.onend = resolve;
+        speech.onerror = resolve;
+
+        window.speechSynthesis.speak(speech);
+    });
+}
+
+async function sayAndEnable(message) {
+    document.getElementById("conversation").innerText =
+        "SVC Assistant: " + message;
+
+    document.getElementById("status").innerText = "AI is speaking...";
+
+    await speak(message);
+
+    if (!stopped) {
+        document.getElementById("userInput").disabled = false;
+        document.getElementById("sendButton").disabled = false;
+        document.getElementById("userInput").focus();
+        document.getElementById("status").innerText = "Your turn. Type your answer.";
+    }
+}
+
+function startChat() {
+    stopped = false;
+    stage = 0;
+    student = {};
+
+    document.getElementById("userInput").value = "";
+    document.getElementById("userInput").disabled = true;
+    document.getElementById("sendButton").disabled = true;
+
+    sayAndEnable("Welcome to SVC Institute! Please enter your name.");
+}
+
+async function sendMessage() {
+    const input = document.getElementById("userInput");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    input.value = "";
+    input.disabled = true;
+    document.getElementById("sendButton").disabled = true;
+
+    if (stage === 0) {
+        student.name = message;
+        stage = 1;
+        await sayAndEnable("Thank you, " + message + ". Please enter your mobile number.");
+    }
+    else if (stage === 1) {
+        student.mobile = message;
+        stage = 2;
+        await sayAndEnable("Thank you. Which course are you interested in?");
+    }
+    else if (stage === 2) {
+        student.course = message;
+        stage = 3;
+        await sayAndEnable("Great! Please type your enquiry.");
+    }
+    else {
+        student.question = message;
+
+        document.getElementById("conversation").innerText =
+            "You: " + message + "\n\nSVC Assistant is preparing your answer...";
+
+        document.getElementById("status").innerText = "Please wait...";
+
+        try {
+            const response = await fetch("/voice-chat", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    name: student.name,
+                    mobile: student.mobile,
+                    course: student.course,
+                    question: student.question
+                })
+            });
+
+            const data = await response.json();
+
+            document.getElementById("conversation").innerText =
+                "You: " + message + "\n\nSVC Assistant: " + data.answer;
+
+            document.getElementById("status").innerText = "AI is speaking...";
+
+            await speak(data.answer);
+
+            if (!stopped) {
+                stage = 4;
+                await sayAndEnable("Would you like to ask another question?");
+            }
+        }
+        catch (error) {
+            document.getElementById("status").innerText =
+                "Something went wrong. Please try again.";
+            input.disabled = false;
+            document.getElementById("sendButton").disabled = false;
+        }
+    }
+}
+
+function stopChat() {
+    stopped = true;
+    window.speechSynthesis.cancel();
+    document.getElementById("status").innerText = "Speech stopped.";
+}
+
+document.getElementById("userInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+</body>
+</html>
