@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SVC Institute - Admission Form</title>
+    <style>
+        body {
+            background: #F8F5E9;
+            font-family: Arial, sans-serif;
+            color: #294936;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #00000015;
+        }
+        h1 { text-align: center; }
+        p { text-align: center; }
+        input, select, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 9px 0 16px;
+            border: 1px solid #ccd5c9;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #294936;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        label { font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>SVC Institute</h1>
+    <p>Online Admission Application</p>
+
+    <form action="/submit-admission" method="POST">
+
+        <label>Student Full Name</label>
+        <input type="text" name="student_name" required>
+
+        <label>Parent / Guardian Name</label>
+        <input type="text" name="parent_name" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" name="mobile" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Course Applying For</label>
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option>B.Tech</option>
+            <option>BBA</option>
+            <option>B.Com</option>
+            <option>B.Sc</option>
+            <option>MBA</option>
+        </select>
+
+        <label>Previous Qualification</label>
+        <input type="text" name="qualification" required>
+
+        <label>Address</label>
+        <textarea name="address" required></textarea>
+
+        <button type="submit">Submit Admission Application</button>
+    </form>
+</div>
+</body>
+</html>
