@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SVC Learning Roadmap</title>
+<style>
+body{font-family:Arial;background:#f3f5e9;color:#174d32;padding:25px}
+.box{max-width:700px;margin:auto;background:white;padding:30px;border-radius:15px}
+.card{background:#edf4e9;padding:18px;margin:15px 0;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>SVC Institute</h1>
+<h2>Your Personalised Learning Roadmap</h2>
+<p><b>Career Goal:</b> {{ goal }}</p>
+<p><b>Current Level:</b> {{ level }}</p>
+{% for step in steps %}
+<div class="card">
+<h3>Step {{ loop.index }}: {{ step.title }}</h3>
+<p>{{ step.description }}</p>
+</div>
+{% endfor %}
+<a href="/learning-path">Create Another Roadmap</a>
+</div>
+</body>
+</html>
