@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SVC Career Results</title>
+<style>
+body{font-family:Arial;background:#f3f5e9;color:#174d32;padding:25px}
+.box{max-width:700px;margin:auto;background:white;padding:30px;border-radius:15px}
+.card{background:#edf4e9;padding:18px;margin:15px 0;border-radius:10px}
+a{color:#174d32}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>SVC Institute</h1>
+<h2>Your Career Recommendations</h2>
+<p><b>Interests:</b> {{ interests }}</p>
+<p><b>Skills:</b> {{ skills }}</p>
+{% for career in careers %}
+<div class="card">
+<h3>{{ career.title }}</h3>
+<p>{{ career.description }}</p>
+<p><b>Suggested next step:</b> {{ career.next_step }}</p>
+</div>
+{% endfor %}
+<p><a href="/career-recommendation">Try Again</a></p>
+<p><a href="/">Back to Home</a></p>
+</div>
+</body>
+</html>
