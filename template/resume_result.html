@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis Results - SVC</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f5e9;
+            color: #174d32;
+            padding: 30px;
+        }
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        h1 { text-align: center; }
+        .section {
+            background: #edf4e9;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+        a {
+            color: #174d32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>SVC Institute</h1>
+    <h2>Resume Analysis Report</h2>
+
+    <div class="section">
+        <h3>Skills Identified</h3>
+        {% if found_skills %}
+            <ul>
+            {% for skill in found_skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No listed skills were identified. Add relevant skills to your resume.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h3>Improvement Suggestions</h3>
+        {% if suggestions %}
+            <ul>
+            {% for suggestion in suggestions %}
+                <li>{{ suggestion }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>Your resume includes the basic sections checked by this demo!</p>
+        {% endif %}
+    </div>
+
+    <p><a href="/resume-analyzer">Analyze Another Resume</a></p>
+    <p><a href="/">Back to Home</a></p>
+</div>
+</body>
+</html>
