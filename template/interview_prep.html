@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SVC Interview Preparation</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f3f5e9;
+    color: #174d32;
+    padding: 25px;
+}
+.box {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+}
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+}
+button {
+    display: block;
+    width: 100%;
+    background: #174d32;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>SVC Institute</h1>
+<h2>Interview Preparation Assistant</h2>
+<p>Practise role-specific interview questions.</p>
+
+<form action="{{ url_for('start_interview') }}" method="POST">
+
+<label>Choose your career</label>
+<select name="career" required>
+<option>Software Developer</option>
+<option>Data Analyst</option>
+<option>Web Developer</option>
+<option>UI/UX Designer</option>
+<option>Cybersecurity Analyst</option>
+<option>Business Analyst</option>
+</select>
+
+<label>Experience level</label>
+<select name="level" required>
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select>
+
+<button type="submit">Start Interview Practice</button>
+</form>
+</div>
+</body>
+</html>
