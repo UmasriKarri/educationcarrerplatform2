@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVC Institute | Education & Career Intelligence Platform</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #F8F5E9;
+    color: #294936;
+}
+
+header {
+    background: #294936;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+header img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: white;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+header p {
+    margin: 6px 0 0;
+    color: #e9e8d8;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #e7eddf, #F8F5E9);
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: auto;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 23px;
+    background: #294936;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #527b5c;
+}
+
+.btn.secondary {
+    background: #b5c8a8;
+    color: #203b2a;
+}
+
+section {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    max-width: 1050px;
+    margin: 30px auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000012;
+    text-align: left;
+}
+
+.card h3 {
+    color: #294936;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.enquiry-box {
+    background: white;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000012;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #c7d1c2;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+footer {
+    background: #294936;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+@media(max-width: 600px) {
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='svc-logo.jpg') }}"
+         alt="SVC Institute Logo">
+
+    <div>
+        <h1>SVC INSTITUTE</h1>
+        <p>Education & Career Intelligence Platform</p>
+    </div>
+</header>
+
+<div class="hero">
+    <h2>Welcome to SVC Institute</h2>
+
+    <p>
+        Your journey towards education, skills and career success starts here.
+        Explore courses, get instant assistance, manage admissions and discover
+        personalised learning opportunities through our intelligent platform.
+    </p>
+
+    <div class="buttons">
+        <a href="#enquiry" class="btn secondary">Explore & Enquire</a>
+
+        <a href="/admission" class="btn">
+            Start Admission Process
+        </a>
+
+        <a href="/voice-enquiry" class="btn">
+            🎤 Talk to SVC AI Assistant
+        </a>
+    </div>
+</div>
+
+<section>
+    <h2 class="section-title">Explore SVC Institute</h2>
+    <p>Everything students need in one intelligent platform.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🎓 AI Admission Assistant</h3>
+            <p>
+                Get course information, admission guidance and assistance
+                through an interactive enquiry system.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📚 Smart Student Management</h3>
+            <p>
+                Manage student profiles, attendance, marks and assignments
+                through a centralised system.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>💼 AI Resume Analyzer</h3>
+            <p>
+                Help students understand their resume and identify
+                opportunities for improvement.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🚀 Career Recommendation</h3>
+            <p>
+                Discover career directions based on student interests,
+                skills and learning goals.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🧭 Personalised Learning Paths</h3>
+            <p>
+                Create structured learning journeys to develop
+                relevant academic and professional skills.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🎤 AI Interview Preparation</h3>
+            <p>
+                Support students with interview practice and
+                preparation for future opportunities.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🤝 Student Support</h3>
+            <p>
+                Provide an approachable space for students to seek
+                guidance and support.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="enquiry">
+    <h2 class="section-title">Ask SVC AI Assistant</h2>
+    <p>Have a question? Submit it and receive an instant response.</p>
+
+    <div class="enquiry-box">
+
+        <form action="/submit-enquiry" method="POST">
+
+            <input type="text" name="name"
+                   placeholder="Enter your name">
+
+            <input type="tel" name="mobile"
+                   placeholder="Enter your mobile number">
+
+            <select name="course">
+                <option value="">Select your interested course</option>
+                <option>B.Tech</option>
+                <option>BBA</option>
+                <option>B.Com</option>
+                <option>B.Sc</option>
+                <option>MBA</option>
+            </select>
+
+            <textarea name="question"
+                      placeholder="Type your question here..."
+                      required></textarea>
+
+            <button type="submit" class="btn">
+                Submit Enquiry
+            </button>
+
+        </form>
+
+        <p>Prefer speaking with our assistant?</p>
+
+        <a href="/voice-enquiry" class="btn">
+            🎤 Start Voice Conversation
+        </a>
+
+    </div>
+</section>
+
+<footer>
+    <h3>SVC Institute</h3>
+    <p>Learn. Grow. Achieve.</p>
+    <p>Education & Career Intelligence Platform</p>
+    <a href="/admin" style="color:#e9e8d8;">Admin Dashboard</a>
+</footer>
+
+</body>
+</html>
