@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SVC AI Assistant</title>
+
+    <style>
+        body {
+            background: #F8F5E9;
+            font-family: Arial, sans-serif;
+            padding: 40px 20px;
+            color: #294936;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #00000015;
+        }
+
+        h1 {
+            color: #294936;
+        }
+
+        .answer {
+            background: #EAF1E8;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            color: #294936;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>SVC AI Enquiry Assistant</h1>
+
+    <p>Hello {{ name }}! Thank you for contacting SVC Institute.</p>
+
+    <h3>Your Question</h3>
+    <p>{{ question }}</p>
+
+    <h3>Our AI Assistant's Response</h3>
+
+    <div class="answer">
+        {{ answer }}
+    </div>
+
+    <a href="/">Return to Homepage</a>
+
+</div>
+
+</body>
+</html>
